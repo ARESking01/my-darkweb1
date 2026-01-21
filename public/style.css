@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background: #0a0a0a; 
+    color: #00ff00; 
+    font-family: 'Courier Prime', monospace; 
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Terminal scanlines */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,255,0,0.03) 2px,
+        rgba(0,255,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(120,119,198,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(120,119,198,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,119,198,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 998;
+}
+
+.navbar { 
+    background: rgba(0,12,0,0.95); 
+    border-bottom: 1px solid #00ff00;
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    z-index: 1000; 
+    padding: 0.5rem 0;
+}
+
+.nav-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 2rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.nav-logo { 
+    color: #00ff00; 
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem; 
+    font-weight: 700; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-menu { display: flex; list-style: none; }
+.nav-item { margin-left: 1.5rem; }
+.nav-link { 
+    color: #00ff00; 
+    text-decoration: none; 
+    padding: 0.5rem 1rem; 
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.nav-link:hover { 
+    background: rgba(0,255,0,0.1);
+    border: 1px solid #00ff00;
+    box-shadow: inset 0 0 10px rgba(0,255,0,0.2);
+}
+
+.main-content { 
+    margin-top: 70px; 
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* DARKWEB SCRIPT CARDS */
+.scripts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.script-card {
+    background: rgba(0,15,0,0.9);
+    border: 1px solid #00aa00;
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.script-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00ff00, #00aa00, #00ff00);
+    background-size: 200% 100%;
+    animation: borderGlow 2s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.script-card:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 30px rgba(0,255,0,0.3);
+    transform: translateY(-5px);
+}
+
+.script-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #00ff00;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.script-desc {
+    color: #00cc00;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* ILLEGAL-LOOKING DOWNLOAD BUTTONS */
+.download-btn {
+    background: #000;
+    color: #00ff00 !important;
+    border: 1px solid #00aa00;
+    padding: 0.8rem 1.5rem;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.download-btn::before {
+    content: '[DOWNLOAD]';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,255,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: left 0.3s ease;
+}
+
+.download-btn:hover::before {
+    left: 0;
+}
+
+.download-btn:hover {
+    border-color: #00ff00;
+    box-shadow: 0 0 20px rgba(0,255,0,0.4);
+    color: #fff !important;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.loading {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem;
+    color: #00aa00;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1rem;
+}
+
+.content-section.hidden { display: none; }
+
+/* Terminal cursor blink */
+.cursor {
+    display: inline-block;
+    background: #00ff00;
+    width: 12px;
+    height: 18px;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .nav-menu { flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(0,12,0,0.98); }
+    h1 { font-size: 1.8rem; }
+}
